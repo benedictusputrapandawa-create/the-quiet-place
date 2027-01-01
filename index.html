@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f5f1e9" />
+<title>The Quiet Place — Ruang Percakapan</title>
+<style>
+:root{--ink:#2d332e;--muted:#7c8178;--paper:#f7f5ef;--panel:#fffefa;--sage:#788a72;--sage-dark:#52664f;--line:#e8e5dc;--gold:#c49a5a;--soft:#edf0e8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.app{min-height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1500px;margin:auto;background:var(--panel);box-shadow:0 12px 60px #3b3b2b0d}
+aside{background:#f1f0e9;border-right:1px solid var(--line);padding:28px 20px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;font-family:Georgia,serif;font-size:21px;letter-spacing:.2px}.brand-mark{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#dfe6d9;color:var(--sage-dark);font-size:19px}.side-label{font-size:10px;letter-spacing:1.8px;color:#99998e;font-weight:700;margin:0 0 12px 8px}.nav{display:grid;gap:7px}.nav button,.new-chat{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:12px;color:#666d63;font:inherit;cursor:pointer}.nav button.active{background:#e2e8de;color:#435a43;font-weight:650}.nav button:hover,.new-chat:hover{background:#e8e9e1}.new-chat{border:1px solid #dcded4;text-align:center;color:#596b55}.side-note{margin-top:auto;border-top:1px solid #dfded5;padding:17px 7px 0;color:#8a8d83;font-size:12px;line-height:1.65}
+main{display:flex;flex-direction:column;min-width:0;min-height:100vh}.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.top-title{font-family:Georgia,serif;font-size:18px}.status{display:flex;align-items:center;gap:8px;color:#7d8379;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:#8ca17f;box-shadow:0 0 0 4px #8ca17f20}
+.content{width:min(920px,100%);margin:0 auto;padding:30px 30px 20px;display:flex;flex-direction:column;flex:1}.intro{text-align:center;margin:0 0 20px}.eyebrow{color:#9b8a6b;font-size:10px;letter-spacing:2.5px;font-weight:700}.intro h1{font:normal clamp(26px,4vw,36px)/1.2 Georgia,serif;margin:9px 0 7px}.intro p{color:var(--muted);font-size:13px;margin:0}
+.chat-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;flex:1;min-height:480px;box-shadow:0 8px 30px #303b2b08}.character-head{padding:18px 22px;display:flex;align-items:center;gap:14px;background:linear-gradient(110deg,#f1f3eb,#faf8f1);border-bottom:1px solid var(--line)}.avatar{width:62px;height:62px;border-radius:50%;background:#e4e8dc;overflow:hidden;flex:none;border:2px solid #fff;box-shadow:0 2px 8px #3332}.avatar svg{width:100%;height:100%}.char-name{font:normal 19px Georgia,serif}.char-desc{font-size:11px;color:#858a7e;margin-top:4px}.head-tag{margin-left:auto;border:1px solid #dce2d5;border-radius:20px;padding:6px 10px;color:#6e8067;font-size:10px;white-space:nowrap}
+.messages{padding:24px clamp(15px,4vw,38px);display:flex;flex-direction:column;gap:18px;flex:1;overflow:auto;max-height:calc(100vh - 380px);min-height:260px;background:radial-gradient(ellipse at 50% 0%,#f8f8f3 0%,#fff 65%)}.message{display:flex;gap:10px;max-width:85%;align-items:flex-end}.message.user{align-self:flex-end;flex-direction:row-reverse}.mini-avatar{width:28px;height:28px;border-radius:50%;background:#e6eadf;color:#64755e;display:grid;place-items:center;font:14px Georgia,serif;flex:none}.bubble{padding:12px 15px;border-radius:16px 16px 16px 4px;background:#f0f2eb;color:#42483f;font-size:13px;line-height:1.7}.user .bubble{background:#72866c;color:white;border-radius:16px 16px 4px 16px}.time{font-size:9px;color:#a0a398;margin:0 3px 3px}.suggestions{padding:0 24px 15px;display:flex;gap:8px;flex-wrap:wrap}.suggestions button{border:1px solid #e3e5dc;background:#fff;border-radius:20px;padding:8px 12px;font-size:11px;color:#71796c;cursor:pointer}.suggestions button:hover{background:#f1f4ed;border-color:#cbd5c4}.composer{border-top:1px solid var(--line);padding:15px 20px 17px;background:#fff}.input-wrap{display:flex;gap:10px;align-items:center;background:#f7f7f2;border:1px solid #e9e9e1;border-radius:14px;padding:7px 8px 7px 15px}.input-wrap:focus-within{border-color:#aab9a1;box-shadow:0 0 0 3px #aab9a11c}.input-wrap input{border:0;outline:0;background:transparent;flex:1;min-width:0;font:13px inherit;color:var(--ink);padding:8px 0}.input-wrap input::placeholder{color:#a2a69b}.send{border:0;background:var(--sage-dark);color:white;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;cursor:pointer;font-size:17px}.send:hover{background:#40563f}.send:disabled{opacity:.5;cursor:default}.disclaimer{text-align:center;color:#a1a398;font-size:9px;margin:10px 0 0}.footer{padding:0 30px 18px;text-align:center;color:#a2a397;font-size:10px}
+.typing{display:flex;gap:4px;padding:15px}.typing span{width:5px;height:5px;background:#94a18b;border-radius:50%;animation:bounce .9s infinite alternate}.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}@keyframes bounce{to{transform:translateY(-5px);opacity:.45}}
+@media(max-width:760px){.app{display:block}aside{display:none}.topbar{height:60px;padding:0 18px}.content{padding:22px 12px 14px}.intro{margin-bottom:16px}.chat-card{min-height:520px;border-radius:16px}.messages{max-height:none;min-height:300px;padding:18px 12px}.message{max-width:94%}.character-head{padding:14px}.head-tag{font-size:9px}.footer{padding-bottom:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><span class="brand-mark">✧</span> The Quiet Place</div>
+  <section><p class="side-label">RUANGMU</p><div class="nav"><button class="active">☼ &nbsp; Percakapan</button><button id="reflectionBtn">♡ &nbsp; Refleksi harian</button></div></section>
+  <button class="new-chat" id="newChat">＋ Percakapan baru</button>
+  <div class="side-note">“Datanglah kepada-Ku, kamu yang letih lesu dan berbeban berat.”<br><br><span style="color:#a69a83">Matius 11:28</span></div>
+</aside>
+<main>
+  <header class="topbar"><div class="top-title">Ruang percakapan</div><div class="status"><span class="dot"></span> Ruang tenang untuk merenung</div></header>
+  <div class="content">
+    <div class="intro"><div class="eyebrow">PAUSE · BREATHE · REFLECT</div><h1>Sebuah ruang untuk bercerita.</h1><p>Tak perlu menyusun kata dengan sempurna. Mulailah dari apa yang kamu rasakan.</p></div>
+    <section class="chat-card" aria-label="Percakapan">
+      <div class="character-head">
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="50" fill="#dce5d6"/><path d="M18 100c2-22 14-32 32-32s30 10 32 32" fill="#a9b69e"/><path d="M25 48c-2-23 9-37 26-37 20 0 29 15 25 39l-7 18H33z" fill="#5c4436"/><ellipse cx="50" cy="48" rx="22" ry="27" fill="#d6a77f"/><path d="M29 43c-4-19 8-32 22-32 16 0 25 12 22 29-7-3-12-9-14-15-7 9-17 14-30 18" fill="#5c4436"/><path d="M31 51c1 19 9 29 19 29 12 0 20-12 20-28-4 8-8 12-13 13-6 1-12-3-15-10-3 5-7 7-11 7" fill="#76513e"/><path d="M39 48h5m12 0h5" stroke="#513b32" stroke-width="2" stroke-linecap="round"/><path d="M46 60c3 2 6 2 9 0" stroke="#985f50" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M30 38c4-9 10-13 18-15m22 15c-3-8-7-11-12-13" stroke="#49382f" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div><div class="char-name">Sahabat dalam Refleksi</div><div class="char-desc">Karakter fiktif yang terinspirasi dari nilai-nilai kasih dan kebijaksanaan dalam Alkitab</div></div>
+        <span class="head-tag">✧ Hadir untuk mendengar</span>
+      </div>
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="message"><div class="mini-avatar">✧</div><div><div class="bubble">Damai sejahtera untukmu. 🌿<br><br>Aku di sini untuk menemanimu merenung. Apa yang sedang memenuhi pikiran atau hatimu hari ini?</div><div class="time">Sekarang</div></div></div>
+      </div>
+      <div class="suggestions" id="suggestions"><button>Hari ini aku merasa lelah.</button><button>Aku ingin belajar mengampuni.</button><button>Aku takut akan masa depan.</button></div>
+      <form class="composer" id="chatForm"><div class="input-wrap"><input id="chatInput" autocomplete="off" placeholder="Ceritakan apa yang ada di hatimu…" aria-label="Tulis pesan"/><button class="send" id="sendBtn" aria-label="Kirim pesan" type="submit">➤</button></div><p class="disclaimer">Ini adalah prototipe refleksi, bukan percakapan dengan Tuhan atau pengganti pendampingan rohani.</p></form>
+    </section>
+  </div>
+  <div class="footer">Dibuat sebagai ruang hening untuk refleksi, doa, dan pertumbuhan. ♡</div>
+</main>
+</div>
+<script>
+const messages=document.getElementById('messages');
+const input=document.getElementById('chatInput');
+const form=document.getElementById('chatForm');
+const suggestions=document.getElementById('suggestions');
+const sendBtn=document.getElementById('sendBtn');
+
+// Riwayat percakapan dikirim ke server agar AI dapat menjaga konteks.
+let conversation=[];
+let busy=false;
+
+function addMessage(text,who){
+  const row=document.createElement('div');
+  row.className='message '+(who==='user'?'user':'');
+  const avatar=document.createElement('div');
+  avatar.className='mini-avatar';
+  avatar.textContent=who==='user'?'B':'✧';
+  const wrap=document.createElement('div');
+  const bubble=document.createElement('div');
+  bubble.className='bubble';
+  bubble.textContent=text;
+  const time=document.createElement('div');
+  time.className='time';
+  time.textContent='Sekarang';
+  wrap.append(bubble,time);
+  row.append(avatar,wrap);
+  messages.append(row);
+  messages.scrollTop=messages.scrollHeight;
+  return row;
+}
+
+function setBusy(value){
+  busy=value;
+  sendBtn.disabled=value;
+  input.disabled=value;
+  sendBtn.textContent=value?'…':'➤';
+}
+
+async function sendMessage(rawText){
+  const text=rawText.trim();
+  if(!text || busy) return;
+  suggestions.style.display='none';
+  addMessage(text,'user');
+  input.value='';
+  conversation.push({role:'user',content:text});
+  // Batasi panjang konteks agar permintaan tetap wajar.
+  conversation=conversation.slice(-20);
+  const typing=document.createElement('div');
+  typing.className='message';
+  const avatar=document.createElement('div');
+  avatar.className='mini-avatar';
+  avatar.textContent='✧';
+  const bubble=document.createElement('div');
+  bubble.className='bubble typing';
+  bubble.setAttribute('aria-label','Sedang mengetik');
+  bubble.innerHTML='<span></span><span></span><span></span>';
+  typing.append(avatar,bubble);
+  messages.append(typing);
+  messages.scrollTop=messages.scrollHeight;
+  setBusy(true);
+  try{
+    const response=await fetch('/api/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:conversation})
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(data.error || 'Ada kendala saat menghubungi AI.');
+    if(!data.reply) throw new Error('AI belum memberikan jawaban. Coba lagi.');
+    conversation.push({role:'assistant',content:data.reply});
+    addMessage(data.reply,'bot');
+  }catch(error){
+    // Hapus pesan terakhir dari konteks supaya pengguna dapat mencoba lagi.
+    conversation.pop();
+    addMessage('Maaf, percakapan belum dapat tersambung. '+error.message,'bot');
+  }finally{
+    typing.remove();
+    setBusy(false);
+    input.focus();
+  }
+}
+
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  sendMessage(input.value);
+});
+
+suggestions.addEventListener('click',e=>{
+  if(e.target.tagName==='BUTTON') sendMessage(e.target.textContent);
+});
+
+document.getElementById('newChat').addEventListener('click',()=>{
+  conversation=[];
+  messages.innerHTML='';
+  const row=document.createElement('div');
+  row.className='message';
+  const avatar=document.createElement('div');
+  avatar.className='mini-avatar';
+  avatar.textContent='✧';
+  const wrap=document.createElement('div');
+  const bubble=document.createElement('div');
+  bubble.className='bubble';
+  bubble.textContent='Kita mulai lagi dengan tenang. Apa yang ingin kamu ceritakan hari ini?';
+  const time=document.createElement('div');
+  time.className='time';
+  time.textContent='Sekarang';
+  wrap.append(bubble,time);
+  row.append(avatar,wrap);
+  messages.append(row);
+  suggestions.style.display='flex';
+  input.focus();
+});
+
+document.getElementById('reflectionBtn').addEventListener('click',()=>{
+  sendMessage('Bantu aku melakukan refleksi atas hari ini.');
+});
+</script>
+</body>
+</html>
